@@ -7,7 +7,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL
 
 export const getProjects = async (): Promise<Project[]> => {
     try {
-        const response = await fetch(`${API_BASE_URL}/projects`);
+        const response = await fetch(`${API_BASE_URL}/projects`, { signal: AbortSignal.timeout(12000) });
         if (!response.ok) {
             throw new Error('Failed to fetch projects');
         }
@@ -26,6 +26,7 @@ export const sendContactMessage = async (message: ContactMessage): Promise<boole
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(message),
+            signal: AbortSignal.timeout(12000),
         });
         return response.ok;
     } catch (error) {

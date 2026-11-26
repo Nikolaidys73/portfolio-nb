@@ -1,68 +1,62 @@
 import { motion } from 'framer-motion';
+import ProfilePhoto from './ProfilePhoto';
+
+const areas = ['Full Stack Development', 'SysAdmin y DevOps', 'Ciberseguridad', 'Arquitectura de software'];
 
 const ProfileSummary = () => {
     return (
-        <section className="py-20 px-4 md:px-0">
+        <section className="py-8 md:py-16">
             <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="max-w-4xl mx-auto bg-slate-800/30 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-slate-700/50 relative overflow-hidden"
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6 }}
+                className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-6 backdrop-blur-md md:p-10"
             >
-                {/* Decorative background element */}
-                <div className="absolute -top-20 -right-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
-                <div className="flex flex-col md:flex-row gap-12 items-center">
-                    <div className="flex-1 space-y-6">
-                        <div className="flex items-center gap-6 mb-4">
-                            <div className="w-24 h-24 shrink-0 rounded-full overflow-hidden border-4 border-pink-500/30 shadow-xl shadow-pink-500/10">
-                                <img
-                                    src="/profile.jpg"
-                                    onError={(e) => {
-                                        const target = e.target as HTMLImageElement;
-                                        target.onerror = null;
-                                        target.src = "src/assets/profile_placeholder.svg";
-                                    }}
-                                    alt="Nicolas Andres Basilico"
-                                    className="w-full h-full object-cover"
-                                />
+                <div className="grid items-start gap-10 lg:grid-cols-[1.45fr_0.8fr]">
+                    <div>
+                        <p className="text-[11px] font-medium tracking-[0.28em] text-pink-300/80 uppercase">Perfil</p>
+                        <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight md:text-4xl">
+                            Código, sistemas y la curiosidad de seguir aprendiendo.
+                        </h2>
+                        <div className="mt-8 flex items-center gap-4">
+                            <div className="h-16 w-16 overflow-hidden rounded-2xl border border-white/10">
+                                <ProfilePhoto className="h-full w-full object-cover" />
                             </div>
-                            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
-                                NICOLAS ANDRES BASILICO
-                            </h2>
+                            <div className="flex flex-wrap gap-2">
+                                <span className="rounded-full border border-pink-400/25 bg-pink-400/10 px-3 py-1 text-xs text-pink-100">42 años</span>
+                                <span className="rounded-full border border-violet-400/25 bg-violet-400/10 px-3 py-1 text-xs text-violet-100">Argentina</span>
+                            </div>
                         </div>
-                        <div className="flex flex-wrap gap-3">
-                            <span className="px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full text-sm font-medium border border-pink-500/30">42 Años</span>
-                            <span className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">Argentina</span>
+                        <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-300">
+                            <p>
+                                Soy un apasionado de la tecnología. Además del desarrollo web, sigo formándome en
+                                <span className="text-white"> sysadmin</span>, <span className="text-white">ciberseguridad</span> y
+                                otras ramas, por oficio y por gusto.
+                            </p>
+                            <p className="text-slate-400">
+                                Me define el código que escribo y también qué tan bien entiendo el sistema donde corre.
+                                Busco soluciones seguras, eficientes y con presencia.
+                            </p>
                         </div>
-
-                        <p className="text-slate-300 leading-relaxed text-lg">
-                            Soy un apasionado total de la tecnología. Más allá del desarrollo web,
-                            tengo formación y curiosidad constante en <span className="text-white font-medium">Sysadmin</span>, <span className="text-white font-medium">Ciberseguridad</span> y
-                            muchas otras ramas por puro placer y curiosidad técnica.
-                        </p>
-
-                        <p className="text-slate-400">
-                            Me defino no solo por el código que escribo, sino por la profundidad con la que entiendo
-                            los sistemas en los que se ejecuta. Busco crear soluciones que sean seguras,
-                            eficientes y, sobre todo, impactantes.
-                        </p>
                     </div>
 
-                    <div className="w-full md:w-1/3 flex flex-col gap-4">
-                        <h3 className="text-sm font-bold tracking-widest text-slate-500 mb-2">ÁREAS DE INTERÉS</h3>
-                        {['Full Stack Development', 'SysAdmin & DevOps', 'Ciberseguridad', 'Arquitectura de Software'].map((skill, index) => (
-                            <motion.div
-                                key={skill}
-                                initial={{ opacity: 0, x: 20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ delay: index * 0.1 + 0.5 }}
-                                className="p-4 bg-slate-900/50 rounded-xl border border-slate-700 hover:border-pink-500/30 transition-colors"
-                            >
-                                <span className="font-medium text-slate-200">{skill}</span>
-                            </motion.div>
-                        ))}
+                    <div>
+                        <h3 className="text-[11px] font-medium tracking-[0.28em] text-slate-500 uppercase">Áreas de interés</h3>
+                        <ul className="mt-4 space-y-3">
+                            {areas.map((area, index) => (
+                                <motion.li
+                                    key={area}
+                                    initial={{ opacity: 0, x: 12 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: index * 0.06 }}
+                                    className="rounded-2xl border border-white/8 bg-black/20 px-4 py-3.5 text-sm text-slate-200"
+                                >
+                                    {area}
+                                </motion.li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </motion.div>

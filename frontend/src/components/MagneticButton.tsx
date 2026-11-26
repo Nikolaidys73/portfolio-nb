@@ -14,7 +14,8 @@ const MagneticButton = ({ children, className = "", onClick }: MagneticButtonPro
 
     const handleMouseMove = (e: React.MouseEvent) => {
         const { clientX, clientY } = e;
-        const { left, top, width, height } = ref.current!.getBoundingClientRect();
+        if (!ref.current) return;
+        const { left, top, width, height } = ref.current.getBoundingClientRect();
         const middleX = clientX - (left + width / 2);
         const middleY = clientY - (top + height / 2);
         setPosition({ x: middleX * 0.2, y: middleY * 0.2 }); // adjust 0.2 for strength
